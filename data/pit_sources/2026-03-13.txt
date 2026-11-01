@@ -1,0 +1,184 @@
+ 
+ 
+NOTICE 
+Strategy, Products and Data Science | UAN: +9221 111-00-11-22 | E-mail: pd@psx.com.pk | Web: psx.com.pk 
+ 
+ 
+ 
+RE-COMPOSITION OF KSE100 & KSE100PR INDEX  
+ 
+It is hereby informed that Pakistan Stock Exchange Limited (PSX) has carried out the re-composition exercise of 
+KSE100 & KSE100PR Index for the review period from September 2025 to February 2026, in accordance with the 
+relevant index rules. As a result, the following are the incoming and outgoing companies: 
+ 
+ 
+The above-mentioned changes will be implemented in the KSE-100 Index and KSE-100 Price Return Index w.e.f. April 
+01, 2026. The complete list of underlying companies in the index is also attached as Annexure A for information of 
+all concerned.  
+ 
+ 
+ 
+ 
+Aamir Mushtaq Kanju, CFA, ACA, FCCA 
+Head | Strategy, Products & Data Science 
+Copy to: 
+Chief Operating Officer-PSX 
+PSX Website  
+ 
+INCOMING 
+OUTGOING 
+RATIONALE 
+Arif Habib Corporation Limited 
+Unity Foods Limited 
+Market Capitalization Based Rule 
+Power Cement Limited 
+Pakgen Power Limited 
+Market Capitalization Based Rule 
+PSX/N-305 
+ March 13, 2026 
+
+ 
+ 
+NOTICE 
+Strategy, Products and Data Science | UAN: +9221 111-00-11-22 | E-mail: pd@psx.com.pk | Web: psx.com.pk 
+ 
+ 
+ANNEXURE A: RECOMPOSED LIST OF KSE-100 INDEX COMPANIES TO BE IMPLEMENTED W.E.F. April 01, 2026 
+CLOSE – END MUTUAL FUNDS 
+33.  D. G. Khan Cement Co. Ltd. 
+68. Air Link Communication Ltd. 
+01. HBL Growth Fund * 
+34.  Bestway Cement Ltd. 
+69.  Pakistan Telecommunication Company Ltd. 
+MODARABA 
+35.  Fauji Cement Company Ltd. 
+70.  TRG Pakistan Ltd.    
+02. First Habib Modaraba *   
+36.  Kohat Cement Company Ltd. 
+71. Hum Network Ltd. 
+LEASING COMPANIES 
+37.  Cherat Cement Company Ltd. 
+FERTILIZER 
+03. Pak- Gulf Leasing Company Ltd.* 
+38.  Maple Leaf Cement Factory Ltd. 
+72.  Fauji Fertilizer Company Ltd. * 
+INV. BANK / INV. COS. / SEC. COS. 
+39.  Power Cement Ltd. 
+73.  Engro Fertilizers Ltd. 
+04. Engro Holdings Ltd. * 
+40.  Pioneer Cement Ltd. 
+74.  Arif Habib Corporation Ltd. 
+05. Pakistan Stock Exchange Ltd. 
+TOBACCO 
+75.  Fatima Fertilizer Company Ltd. 
+06. DH Partners Ltd. 
+41.  Pakistan Tobacco Company Ltd. *  
+PHARMACEUTICAL 
+COMMERCIAL BANKS 
+REFINERY 
+76. The Searle Company Ltd. * 
+07. United Bank Ltd. * 
+42.  Attock Refinery Ltd.   * 
+77. AGP Ltd. 
+08. Bank AL Habib Ltd. 
+43. Cnergyico PK Ltd.  
+78. GlaxoSmithKline Pakistan Ltd 
+09. Bank Alfalah Ltd. 
+POWER GEN. & DISTRIBUTION   
+79. Abbott Laboratories (Pak.) Ltd. 
+10. The Bank of Punjab 
+44. The Hub Power Company Ltd. * 
+80. Citi Pharma Ltd. 
+11. Faysal Bank Ltd. 
+45. Kot Addu Power Company Ltd. 
+81. Haleon Pakistan Ltd. 
+12. Meezan Bank Ltd. 
+46. K-Electric Ltd. 
+82. Highnoon Laboratories Ltd. 
+13. Habib Bank Ltd.    
+OIL & GAS MARKETING COS. 
+CHEMICAL 
+14. Habib Metropolitan Bank Ltd. 
+47.  Pakistan State Oil Company Ltd. * 
+83.  Lucky Core Industries Ltd. * 
+15. MCB Bank Ltd. 
+48.  Attock Petroleum Ltd. 
+84.  Lotte Chemical Pakistan Ltd. 
+16. National Bank of Pakistan   
+49. Sui Northern Gas Pipelines Ltd. 
+PAPER, BOARD & PACKAGING 
+17. Standard Chartered Bank (Pak) Ltd. 
+50. Sui Southern Gas Company Ltd. 
+85.  Packages Ltd.  * 
+18. Askari Bank Ltd. 
+OIL & GAS EXPLORATION COS. 
+VANASPATI & ALLIED  
+19. Allied Bank Ltd. 
+51.  Oil & Gas Development Co. Ltd. * 
+86. S.S.Oil Mills Ltd. * 
+INSURANCE 
+52.  Mari Energies Ltd. 
+LEATHER & TANNERIES   
+20. Adamjee Insurance Co. Ltd. * 
+53.  Pakistan Oilfields Ltd. 
+87. Service Industries Ltd.  * 
+REAL ESTATE INVESTMENT TRUST 
+54.  Pakistan Petroleum Ltd. 
+FOOD & PERSONAL CARE PRODUCTS 
+21. Dolmen City REIT * 
+ENGINEERING 
+88. Nestle Pakistan Ltd.  * 
+22. TPL REIT Fund I  
+55.  International Steels Ltd. * 
+89. Fauji Foods Ltd. 
+TEXTILE SPINNING 
+56.  International Industries Ltd. 
+90. Murree Brewery Company Ltd. 
+23. Gadoon Textile Mills Ltd. * 
+AUTOMOBILE ASSEMBLER 
+91. Colgate-Palmolive (Pakistan) Ltd 
+TEXTILE WEAVING 
+57.  Millat Tractors Ltd.  * 
+92. National Foods Ltd. 
+24. Yousaf Weaving Mills Ltd. * 
+58.  Indus Motor Company Ltd. 
+93. Rafhan Maize Products Co Ltd. 
+TEXTILE COMPOSITE 
+59. Sazgar Engineering Works Ltd. 
+94. Unilever Pakistan Foods Ltd. 
+25. Nishat Mills Ltd. * 
+60. Atlas Honda Ltd. 
+GLASS & CERAMICS 
+26. Mehmood Textile Mills Ltd. 
+61. Honda Atlas Cars (Pakistan) Ltd. 
+95. Tariq Glass Industries Ltd. * 
+27. Kohinoor Textile Mills Ltd. 
+62. Ghandhara Automobiles Ltd. 
+96. Ghani Glass Ltd.  
+28. Interloop Ltd. 
+63. Ghandhara Industries Ltd. 
+MISCELLANEOUS 
+WOOLLEN 
+AUTOMOBILE PARTS & ACCESSORIES 
+97. Pakistan Services Ltd.    * 
+29. Bannu Woollen Mills Ltd.  * 
+64. Thal Ltd.  * 
+98. Pakistan Aluminium Beverage Cans Ltd. 
+SYNTHETICS & RAYON 
+CABLES & ELECTRICAL GOODS 
+99. Shifa International Hospitals Ltd. 
+30. Ibrahim Fibres Ltd.  * 
+65. Pak Elektron Ltd.  * 
+PROPERTY 
+SUGAR & ALLIED 
+TRANSPORT 
+100. Javedan Corporation Ltd. * 
+31. JDW Sugar Mills Ltd.* 
+66.  Pakistan International Bulk Term. Ltd. *  
+*  On Sector Rule Basis 
+CEMENT 
+TECHNOLOGY & COMMUNICATION 
+32. Lucky Cement Ltd.  * 
+67.  Systems Ltd. * 
+ 
+ 

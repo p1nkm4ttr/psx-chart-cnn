@@ -1,0 +1,73 @@
+symbol,ex_date,kind,factor,source,note
+AIRLINK,2021-10-18,bonus,1.075,announcement read 2026-09-04,"UNDETECTED; 7.5% bonus, board resolution 2021-10-05"
+ATRL,2018-09-17,bonus,1.25,announcement read 2026-09-04,"25% bonus, FY2018 results letter 2018-08-16"
+BOP,2017-03-31,right,1.091,announced rights terms -> TERP (2026-09-19),"70% rights at Rs 12 (Rs 2 premium), declaration 2017-03-29; cum close 15.05, TERP 13.79, factor 1.091 (gap-derived was rights issue; TERP approximate...)"
+BOP,2022-03-21,bonus,,"bonus confirmed by announcement; ratio letter unreadable, factor from overnight gap",UNDETECTED; bonus credited 2022-04-26
+BOP,2023-03-21,bonus,,"bonus confirmed by announcement; ratio letter unreadable, factor from overnight gap",UNDETECTED; bonus credited 2023-04-19
+CHCC,2019-10-08,bonus,1.1,announcement read 2026-09-04,"UNDETECTED; 10% bonus, credit letter 2019-11-04"
+CPHL,2021-10-18,bonus,1.1,announcement read 2026-09-04,"UNDETECTED; 10% (20,768,808 on 207,692,392 shares), CDC letter 2021-11-18"
+ENGRO,2019-05-02,bonus,1.1,announcement read 2026-09-04,"UNDETECTED; 10% bonus, results letter 2019-02-20; books closed 2019-05-06"
+FABL,2017-03-17,bonus,1.1,announcement read 2026-09-04,"UNDETECTED; 10% bonus for 2016, credit letter 2017-06-01"
+FABL,2018-03-20,bonus,1.15,announcement read 2026-09-04,"UNDETECTED; 15% bonus for 2017, credit letter 2018-04-27"
+FCCL,2022-10-13,bonus,1.125,announcement read 2026-09-04,"UNDETECTED; 12.5% bonus, credit letter 2022-11-11"
+FFL,2017-09-20,right,2.847,announced rights terms -> TERP (letter read 2026-09-20),"300% rights AT PAR Rs 10 -- CONFIRMED by FFL letter 2017-09-27 (PSX/N-5710), was assumed; book closure 2017-09-22..28, register 09-21 -> ex-date 09-20; cum close 74.08, TERP 26.02, factor 2.847 (previous factor: 2.847)"
+FFL,2021-10-26,right,1.195,announced rights terms -> TERP (2026-09-19),"97.19916% rights at Rs 10 par, declaration 2021-09-04; cum close 14.95, TERP 12.51, factor 1.195 (gap-derived was rights issue; TERP approximate...)"
+GHNI,2018-10-12,bonus,2.0,announcement read 2026-09-04,"100% bonus + Rs15.6 dividend, results letter 2018-09-19"
+HUBC,2022-10-11,dividend,,announcement read 2026-09-04,Rs15.50 interim cash dividend (19.6% of price) - NOT a bonus; price left unadjusted
+ILP,2021-10-06,bonus,1.03,announcement read 2026-09-04,"UNDETECTED; 3% bonus, credit letter 2021-10-25"
+ILP,2023-06-15,bonus,1.5,announcement read 2026-09-04,"50% interim bonus + Rs3, letter 2023-06-09"
+JVDC,2017-11-29,right,1.0274,announced rights terms -> TERP (letter read 2026-09-20),"50% rights at Rs 35 (Rs 25 premium), JVDC letter 2017-11-30 (PSX/N-7494); revised book closure 2017-12-01..06, register 11-30 -> ex-date 11-29 matches observed gap; same closure also carried a dividend (not adjusted, project convention); cum close 38.04, TERP 37.03, factor 1.0274 (previous factor: gap-derived)"
+JVDC,2019-10-17,bonus,,"bonus confirmed by announcement; ratio letter unreadable, factor from overnight gap",UNDETECTED; bonus credited 2019-11-14 (ex-date resolved from gap)
+JVDC,2021-10-15,bonus,,"bonus confirmed by announcement; announced 20% not supported by price gap (thin stock), factor from overnight gap","UNDETECTED; 20% bonus, board resolution 2021-09-23, credited 2021-11-25 (ex-date resolved from gap)"
+KOHC,2018-10-16,bonus,1.3,announcement read 2026-09-04,"30% bonus + Rs5 dividend, results letter 2018-09-19"
+KOHC,2025-08-25,split,5.0,announcement read 2026-09-04,"sub-division Rs10 -> Rs2, notice 2025-08-11"
+LOTCHEM,2026-02-02,dividend,,announcement read 2026-09-04,Rs5 interim cash dividend (16% of price) - NOT a bonus; price left unadjusted
+LUCK,2025-04-28,split,5.0,announced (pre-existing KNOWN_FACTORS),5-for-1 split
+MARI,2018-10-10,bonus,1.1,announcement read 2026-09-04,"UNDETECTED; 10% bonus, credit letter 2018-10-25"
+MARI,2019-10-14,bonus,1.1,announcement read 2026-09-04,"UNDETECTED; 10% bonus, credit letter 2019-10-29"
+MARI,2024-09-16,bonus,9.0,announced (pre-existing KNOWN_FACTORS),800% bonus
+MEBL,2018-09-18,bonus,,"bonus confirmed by announcement; ratio letter unreadable, factor from overnight gap","UNDETECTED; bonus announced 2018-08-29, credited 2018-10-15"
+MEBL,2019-05-14,bonus,1.1,announcement read 2026-09-04,"UNDETECTED; 10% bonus + Rs1, book-closure notice 2019-05-07"
+MEBL,2020-09-09,bonus,1.1,announcement read 2026-09-04,"UNDETECTED; 10% bonus, credit letter 2020-09-29"
+MEBL,2021-09-09,bonus,1.15,announcement read 2026-09-04,"UNDETECTED; 15% bonus, credit letter 2021-09-27"
+MEBL,2022-08-22,bonus,1.1,announcement read 2026-09-04,"UNDETECTED; 10% bonus, credit title 2022-09-21"
+MLCF,2019-10-31,right,1.1797,announced rights terms -> TERP (letter read 2026-09-20),"85% rights at Rs 12 (Rs 2 premium), MLCF letter 2019-10-31 (PSX/N-1413); book closure 2019-11-02..09, register cutoff 11-01 -> ex-date 10-31 matches observed gap; cum close 17.95, TERP 15.22, factor 1.1797 (previous factor: gap-derived)"
+MTL,2019-10-17,bonus,1.125,announcement read 2026-09-04,"12.5% bonus, board resolution letter 2019-09-05"
+MTL,2021-03-10,bonus,,"bonus confirmed by announcement; ratio letter unreadable, factor from overnight gap",interim bonus credited 2021-03-25
+MTL,2021-10-21,bonus,,"bonus confirmed by announcement; ratio letter unreadable, factor from overnight gap",final bonus credited 2021-11-12
+MTL,2022-03-07,bonus,,"bonus confirmed by announcement; ratio letter unreadable, factor from overnight gap",interim bonus credited 2022-03-15 (CDC letter)
+MTL,2022-05-13,bonus,,"bonus confirmed by announcement; ratio letter unreadable, factor from overnight gap",UNDETECTED by 15% rule (close-to-close -13.5%); bonus credited 2022-05-25 (CDC letter)
+MTL,2022-10-19,bonus,,"bonus confirmed by announcement; ratio letter unreadable, factor from overnight gap",final bonus credited 2022-11-15
+MTL,2023-03-02,bonus,1.1,announcement read 2026-09-04,"UNDETECTED; 10% interim bonus (B-27), referenced in 2023-06-13 letter"
+MTL,2023-06-22,bonus,1.5,announcement read 2026-09-04,"50% interim bonus, letter 2023-06-13"
+MTL,2026-06-22,split,2.0,announcement read 2026-09-04,"sub-division Rs10 -> Rs5, notice 2026-06-12"
+NATF,2018-10-10,bonus,1.2,announcement read 2026-09-04,"20% bonus, results letter 2018-09-07"
+NATF,2019-10-08,bonus,1.2,announcement read 2026-09-04,"20% bonus + Rs4, results letter 2019-08-30"
+NATF,2020-10-09,bonus,1.25,announcement read 2026-09-04,"25% bonus + Rs5, results letter 2020-09-08"
+NATF,2021-10-06,bonus,1.25,announcement read 2026-09-04,"25% bonus, results letter 2021-09-07"
+NBP,2026-03-17,dividend,,announcement read 2026-09-04,Rs35 final cash dividend (15% of price) - NOT a bonus; price left unadjusted
+NPL,2024-10-15,dividend,,announcement read 2026-09-04,Rs5 final cash dividend (16% of price) - NOT a bonus; price left unadjusted
+PAEL,2022-03-02,right,1.1434,announced rights terms -> TERP (2026-09-19),"72% rights at Rs 14 (Rs 4 premium), declaration 2022-02-07; cum close 19.99, TERP 17.48, factor 1.1434 (gap-derived was rights issue; TERP approximate...)"
+PIBTL,2017-01-06,right,1.1134,announced rights terms -> TERP (2026-09-19),"16.945% rights at par Rs 10, announcement 2016-12-21; cum close 33.67, TERP 30.24, factor 1.1134 (gap-derived was rights issue; TERP approximate...)"
+POL,2018-09-17,bonus,1.2,announcement read 2026-09-04,"20% bonus + Rs25 dividend, results letter 2018-08-15"
+PPL,2018-10-12,bonus,1.15,announcement read 2026-09-04,"15% bonus + Rs1.50, notice 2018-09-18"
+PPL,2019-10-16,bonus,1.2,announcement read 2026-09-04,"20% bonus + Rs2, notice 2019-09-25"
+PSO,2017-10-11,bonus,1.2,announcement read 2026-09-04,"20% bonus + Rs15, results letter 2017-08-08"
+PSO,2018-10-05,bonus,1.2,announcement read 2026-09-04,"20% bonus + Rs5, notice 2018-08-31"
+PSO,2019-10-16,bonus,1.2,announcement read 2026-09-04,"20% bonus + Rs5, results letter 2019-09-25"
+SAZEW,2017-10-18,bonus,,"bonus confirmed by announcement; ratio letter unreadable, factor from overnight gap","UNDETECTED; bonus approved AGM 2017-10-26, credited 2017-11-22"
+SAZEW,2020-02-26,right,1.4657,announced rights terms -> TERP (2026-09-19),"65.84% rights at Rs 50 (Rs 40 premium), declaration 2020-02-07; cum close 250.33, TERP 170.80, factor 1.4657 (gap-derived was rights issue; TERP approximate...)"
+SAZEW,2020-10-16,bonus,1.3,announcement read 2026-09-04,"30% bonus, disclosure 2020-09-24"
+SAZEW,2021-10-18,bonus,1.3,announcement read 2026-09-04,"30% bonus, disclosure 2021-09-24"
+SEARL,2016-10-20,bonus,,"bonus confirmed by announcement; ratio letter unreadable, factor from overnight gap","UNDETECTED; bonus announced 2016-09-28, credited 2016-11-25"
+SEARL,2017-03-24,bonus,,"bonus confirmed by announcement; ratio letter unreadable, factor from overnight gap","UNDETECTED; interim bonus announced 2017-02-27, credited 2017-04-26"
+SEARL,2017-10-19,bonus,,"bonus confirmed by announcement; ratio letter unreadable, factor from overnight gap",UNDETECTED (close-to-close -14.5%); bonus credited 2017-11-30
+SEARL,2018-11-14,bonus,,"bonus confirmed by announcement; ratio letter unreadable, factor from overnight gap",UNDETECTED; bonus credited 2018-12-19
+SEARL,2021-10-29,bonus,1.3,announcement read 2026-09-04,"30% bonus + Rs2, results letter 2021-10-04 (ex-date resolved from price gap)"
+SEARL,2022-10-20,bonus,1.25,announcement read 2026-09-04,"25% bonus, results letter 2022-10-03"
+SEARL,2025-10-09,bonus,1.15,announcement read 2026-09-04,"UNDETECTED; 15% final bonus, credit letter 2025-10-17"
+SYS,2022-03-31,bonus,2.0,announcement read 2026-09-04,"100% bonus + Rs5, results letter 2022-03-10; books closed 2022-04-04"
+SYS,2025-06-02,split,5.0,announcement read 2026-09-04,"1:5 sub-division effective 2025-05-31, letter 2025-05-27"
+UBL,2025-06-23,split,2.0,announced (pre-existing KNOWN_FACTORS),"sub-division, notice 2025-06-03"
+SRVI,2026-08-24,split,10.0,announcement read 2026-10-12,"sub-division Rs10 -> Rs1 (10 for 1), EGM 2026-08-04, books closed 2026-08-22, credit letter 2026-08-24"
+TGL,2022-10-19,bonus,1.25,announcement read 2026-10-12,"25% bonus (5 for 20) + Rs 2 cash, FY2022 results letter 2022-09-17; cash left in prices"

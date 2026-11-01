@@ -1,0 +1,5 @@
+Copied 38 files on 2026-10-12 from the 2026-09-19 harvest at
+C:\Users\HPVICT~1\AppData\Local\Temp\claude\C--Users-HP-VICTUS-AppData-Local-Packages-Claude-pzs8sxrjxfjjc-LocalCache-Roaming-Claude-local-agent-mode-sessions-a177d69d-af65-46f6-a447-27718fbe6f05-f8a53563-e85a-4086-8075-c2caca74cb3b-local-b9b77-4dh48c\3d1a0458-e2a7-49dd-a590-ad7eb35e24e4\scratchpad\recomp
+Notice texts (*.txt) and parsed.json: PSX 'RE-COMPOSITION OF KSE-100 INDEX' notices, dps.psx.com.pk.
+scan_*.png: the six scanned notices read by eye (transcribed in pit_universe.SCANNED).
+symbol_master.csv (if present): psxdata.symbols() cached by pit_universe.symbol_master().

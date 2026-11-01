@@ -1,0 +1,10 @@
+symbol,stage,reason
+ASTL,history,no cached history in data/raw
+BATA,history,no cached history in data/raw
+CSAP,history,no cached history in data/raw
+DHPL,features,276 clean rows < 300
+EFOODS,history,no cached history in data/raw
+IGIIL,history,no cached history in data/raw
+PGF,history,no cached history in data/raw
+PICT,history,no cached history in data/raw
+UBLGSFO,history,no cached history in data/raw

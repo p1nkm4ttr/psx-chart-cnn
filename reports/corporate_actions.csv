@@ -1,0 +1,87 @@
+symbol,ex_date,kind,prev_close,open_after,factor,source,raw_return
+AIRLINK,2021-10-18,bonus,69.07,66.11,1.075,announced,-0.018
+ATRL,2018-09-17,bonus,206.77,167.0,1.25,announced,-0.2136
+BOP,2017-03-31,right,15.05,14.1,1.091,announced,-0.0405
+BOP,2022-03-21,bonus,7.69,7.01,1.097,"announced event, gap-derived ratio",-0.1066
+BOP,2023-03-21,bonus,4.43,4.15,1.0675,"announced event, gap-derived ratio",-0.0813
+BOP,2023-07-17,unknown,3.62,3.63,0.9972,UNVERIFIED gap-derived (not in known_actions.csv),0.1796
+CHCC,2019-10-08,bonus,35.91,33.32,1.1,announced,-0.1094
+CNERGY,2022-04-11,unknown,5.2,5.45,0.9541,UNVERIFIED gap-derived (not in known_actions.csv),0.1538
+CNERGY,2022-04-14,unknown,5.81,5.81,1.0,UNVERIFIED gap-derived (not in known_actions.csv),0.1618
+CNERGY,2023-12-15,unknown,4.84,4.9,0.9878,UNVERIFIED gap-derived (not in known_actions.csv),0.188
+CNERGY,2023-12-19,unknown,5.9,5.81,1.0155,UNVERIFIED gap-derived (not in known_actions.csv),-0.1508
+CNERGY,2024-08-02,unknown,3.45,3.45,1.0,UNVERIFIED gap-derived (not in known_actions.csv),0.1594
+CNERGY,2024-12-02,unknown,4.72,4.61,1.0239,UNVERIFIED gap-derived (not in known_actions.csv),0.2119
+CNERGY,2024-12-03,unknown,5.72,6.01,0.9517,UNVERIFIED gap-derived (not in known_actions.csv),0.1748
+CNERGY,2025-05-12,unknown,6.42,7.29,0.8807,UNVERIFIED gap-derived (not in known_actions.csv),0.1558
+CPHL,2021-10-18,bonus,43.31,38.49,1.1,announced,-0.1383
+ENGRO,2019-05-02,bonus,317.6,292.0,1.1,announced,-0.087
+FABL,2017-03-17,bonus,23.47,21.0,1.1,announced,-0.0852
+FABL,2018-03-20,bonus,25.53,22.4,1.15,announced,-0.087
+FCCL,2022-10-13,bonus,15.67,14.28,1.125,announced,-0.0913
+FFL,2017-09-20,right,74.08,27.32,2.847,announced,-0.6312
+FFL,2021-10-26,right,14.95,12.8,1.195,announced,-0.1599
+GHNI,2018-10-12,bonus,571.66,291.0,2.0,announced,-0.5276
+HUBC,2022-10-11,dividend,79.03,65.0,1.0,"announced dividend (flag only, no price adjustment)",-0.1879
+ILP,2021-10-06,bonus,72.98,70.0,1.03,announced,-0.0433
+ILP,2023-06-15,bonus,54.84,35.8,1.5,announced,-0.3685
+JVDC,2017-11-29,right,38.04,34.8,1.0274,announced,-0.0647
+JVDC,2019-10-17,bonus,26.98,24.6,1.0967,"announced event, gap-derived ratio",-0.0882
+JVDC,2021-10-15,bonus,53.79,48.0,1.1206,"announced event, gap-derived ratio",-0.1043
+KEL,2021-09-30,unknown,3.31,3.31,1.0,UNVERIFIED gap-derived (not in known_actions.csv),0.2085
+KEL,2023-12-15,unknown,4.5,4.52,0.9956,UNVERIFIED gap-derived (not in known_actions.csv),0.1644
+KEL,2025-02-19,unknown,4.23,4.25,0.9953,UNVERIFIED gap-derived (not in known_actions.csv),0.1537
+KEL,2025-05-26,unknown,4.72,5.72,0.8252,UNVERIFIED gap-derived (not in known_actions.csv),0.2119
+KEL,2025-11-17,unknown,5.04,5.05,0.998,UNVERIFIED gap-derived (not in known_actions.csv),0.1508
+KOHC,2018-10-16,bonus,110.06,80.0,1.3,announced,-0.2857
+KOHC,2025-08-25,split,549.99,114.0,5.0,announced,-0.8033
+LOTCHEM,2026-02-02,dividend,30.51,24.76,1.0,"announced dividend (flag only, no price adjustment)",-0.1622
+LUCK,2025-04-28,split,1751.45,365.0,5.0,announced,-0.7951
+MARI,2018-10-10,bonus,1550.85,1436.0,1.1,announced,-0.0804
+MARI,2019-10-14,bonus,1164.21,1070.0,1.1,announced,-0.0588
+MARI,2024-09-16,bonus,3536.83,415.9,9.0,announced,-0.8824
+MEBL,2018-09-18,bonus,93.0,86.95,1.0696,"announced event, gap-derived ratio",-0.0968
+MEBL,2019-05-14,bonus,93.78,85.0,1.1,announced,-0.0907
+MEBL,2020-09-09,bonus,93.67,85.98,1.1,announced,-0.096
+MEBL,2021-09-09,bonus,154.63,134.9,1.15,announced,-0.1175
+MEBL,2022-08-22,bonus,137.54,125.97,1.1,announced,-0.0953
+MLCF,2019-10-31,right,17.95,15.49,1.1797,announced,-0.0964
+MTL,2019-10-17,bonus,755.41,645.01,1.125,announced,-0.1718
+MTL,2021-03-10,bonus,1257.2,1080.0,1.1641,"announced event, gap-derived ratio",-0.1602
+MTL,2021-10-21,bonus,1120.41,898.0,1.2477,"announced event, gap-derived ratio",-0.1993
+MTL,2022-03-07,bonus,993.31,786.85,1.2624,"announced event, gap-derived ratio",-0.2299
+MTL,2022-05-13,bonus,945.04,785.0,1.2039,"announced event, gap-derived ratio",-0.1347
+MTL,2022-10-19,bonus,841.6,690.0,1.2197,"announced event, gap-derived ratio",-0.153
+MTL,2023-03-02,bonus,563.87,504.0,1.1,announced,-0.1077
+MTL,2023-06-22,bonus,556.63,375.0,1.5,announced,-0.3079
+MTL,2026-06-22,split,607.26,310.0,2.0,announced,-0.4856
+NATF,2018-10-10,bonus,260.0,206.0,1.2,announced,-0.1554
+NATF,2019-10-08,bonus,193.36,157.5,1.2,announced,-0.2097
+NATF,2020-10-09,bonus,286.85,224.0,1.25,announced,-0.1998
+NATF,2021-10-06,bonus,225.92,174.12,1.25,announced,-0.2066
+NBP,2026-03-17,dividend,228.42,193.0,1.0,"announced dividend (flag only, no price adjustment)",-0.1682
+NPL,2024-10-15,dividend,31.79,26.49,1.0,"announced dividend (flag only, no price adjustment)",-0.2416
+PAEL,2022-03-02,right,19.99,17.46,1.1434,announced,-0.0955
+PIBTL,2017-01-06,right,33.67,30.99,1.1134,announced,-0.0588
+PIBTL,2022-04-11,unknown,6.01,6.24,0.9631,UNVERIFIED gap-derived (not in known_actions.csv),0.1664
+PIBTL,2024-11-08,unknown,6.26,6.49,0.9646,UNVERIFIED gap-derived (not in known_actions.csv),0.1597
+POL,2018-09-17,bonus,659.2,536.0,1.2,announced,-0.211
+PPL,2018-10-12,bonus,210.01,185.0,1.15,announced,-0.1548
+PPL,2019-10-16,bonus,136.26,113.9,1.2,announced,-0.1589
+PSO,2017-10-11,bonus,433.71,354.0,1.2,announced,-0.1901
+PSO,2018-10-05,bonus,309.6,254.0,1.2,announced,-0.2117
+PSO,2019-10-16,bonus,174.87,143.99,1.2,announced,-0.1662
+SAZEW,2017-10-18,bonus,149.21,130.55,1.1429,"announced event, gap-derived ratio",-0.1257
+SAZEW,2020-02-26,right,250.33,179.0,1.4657,announced,-0.3283
+SAZEW,2020-10-16,bonus,179.98,142.0,1.3,announced,-0.1731
+SAZEW,2021-10-18,bonus,151.49,120.51,1.3,announced,-0.1819
+SEARL,2016-10-20,bonus,580.69,530.0,1.0956,"announced event, gap-derived ratio",-0.0869
+SEARL,2017-03-24,bonus,701.15,652.0,1.0754,"announced event, gap-derived ratio",-0.0851
+SEARL,2017-10-19,bonus,362.65,301.1,1.2044,"announced event, gap-derived ratio",-0.1453
+SEARL,2018-11-14,bonus,311.31,270.0,1.153,"announced event, gap-derived ratio",-0.1016
+SEARL,2021-10-29,bonus,232.91,181.0,1.3,announced,-0.2333
+SEARL,2022-10-20,bonus,103.98,83.9,1.25,announced,-0.197
+SEARL,2025-10-09,bonus,116.12,103.9,1.15,announced,-0.0949
+SYS,2022-03-31,bonus,717.72,380.0,2.0,announced,-0.4721
+SYS,2025-06-02,split,544.1,108.82,5.0,announced,-0.81
+UBL,2025-06-23,split,524.19,259.99,2.0,announced,-0.5005
