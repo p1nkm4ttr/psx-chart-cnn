@@ -36,6 +36,7 @@ Review 2026-10-12 (findings 2 and 11):
 
 from __future__ import annotations
 
+import sys
 import numpy as np
 import pandas as pd
 
@@ -473,10 +474,17 @@ def test_targets_are_future(feat: pd.DataFrame) -> None:
 
 
 def main() -> int:
+    path = config.DATA_DIR / "features.parquet"
+    if path.exists() and "--force" not in sys.argv:   # 2026-11-07: data/ is a frozen snapshot (data/SNAPSHOT.md)
+        print(f"refusing to overwrite {path}: data/ is the frozen snapshot recorded in data/SNAPSHOT.md "
+              f"(every image, model and result here was built from it). A new snapshot is a new record; pass --force only for that.")
+        return 2
     print("Building features from cleaned data...\n")
     feat = build_all()
 
-    path = config.DATA_DIR / "features.parquet"
+    print("Leakage tests (the file is written only if they pass; 2026-11-07, review finding 3):")
+    test_targets_are_future(feat)
+    test_truncation_invariance(feat)
     feat.to_parquet(path, index=False)
 
     n_pred = feat["y_ret_1d"].isna().sum()
@@ -484,10 +492,6 @@ def main() -> int:
     print(f"Dates:     {feat['date'].min().date()} to {feat['date'].max().date()}")
     print(f"Features:  {len(FEATURES)}   Targets: {len(TARGETS)}")
     print(f"Rows with no target yet (for live prediction): {n_pred}")
-
-    print("\nLeakage tests:")
-    test_targets_are_future(feat)
-    test_truncation_invariance(feat)
 
     print(f"\nSaved: {path}")
     print("Next step: train.py (walk-forward, baseline first)")

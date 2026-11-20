@@ -45,6 +45,7 @@ plus reports/corporate_actions.csv listing every adjustment applied.
 from __future__ import annotations
 
 import numpy as np
+import sys
 import pandas as pd
 
 import config
@@ -247,6 +248,12 @@ def main() -> int:
     except FileNotFoundError as exc:
         print(exc)
         return 1
+
+    existing = sorted(config.CLEAN_DIR.glob("*.parquet"))
+    if existing and "--force" not in sys.argv:   # 2026-11-07: data/ is a frozen snapshot (data/SNAPSHOT.md)
+        print(f"refusing to overwrite {len(existing)} files in {config.CLEAN_DIR}: data/ is the frozen snapshot "
+              f"recorded in data/SNAPSHOT.md. A new snapshot is a new record; pass --force only for that.")
+        return 2
 
     infos, all_actions = [], []
     for symbol, df in all_raw.groupby("symbol"):
