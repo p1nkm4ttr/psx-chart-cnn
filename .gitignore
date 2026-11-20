@@ -54,3 +54,6 @@ docs/
 
 # E4 holdings log (pit_cnn.py), regenerable like the two above
 reports/cnn_pit_holdings.csv
+
+# The repository front page and the reports index are the only documents tracked
+!README.md
