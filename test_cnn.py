@@ -33,18 +33,38 @@ check(torch.allclose(a, b), "same seed -> identical initialisation and output (C
 RC.set_seed(4); c = cnn.JKXNet()(x)
 check(not torch.allclose(a, c), "different seed -> different initialisation")
 
-# ---- date split --------------------------------------------------------------------
-dates = np.repeat(pd.date_range("2020-01-01", periods=10, freq="B").to_numpy(), [5, 5, 5, 5, 5, 5, 5, 5, 5, 5])
-m = RC.date_split(dates, 0.70)
-check(m.sum() == 35 and m[:35].all() and not m[35:].any(), "70/30 split on equal days: first 7 of 10 days are fit")
-dates2 = np.repeat(pd.date_range("2020-01-01", periods=4, freq="B").to_numpy(), [10, 50, 10, 30])
-m2 = RC.date_split(dates2, 0.70)
-check(m2.sum() == 70 and m2[:70].all(), "a day is never split: cut lands on the first date whose cumulative share reaches 70%")
-d = pd.Series(pd.to_datetime(dates2))
-check(d[m2].max() < d[~m2].min(), "every fit date precedes every validation date")
-shuf = np.random.default_rng(0).permutation(len(dates2))
-m3 = RC.date_split(dates2[shuf], 0.70)
-check((m3 == m2[shuf]).all(), "split depends on dates, not on row order")
+# ---- date split (embargo + label-end purge, 2026-11-07) ---------------------------
+days = pd.date_range("2020-01-01", periods=30, freq="B")
+def toy(per_day, horizon=5, gaps=None):
+    """rows per day; label end = the date `horizon` trading days on (last days: far future); gaps: {row: end}"""
+    dates = np.repeat(days.to_numpy(), per_day)
+    pos = np.repeat(np.arange(30), per_day)
+    end = np.where(pos + horizon < 30, days.to_numpy()[np.minimum(pos + horizon, 29)], np.datetime64("2030-01-01"))
+    for r, e in (gaps or {}).items():
+        end[r] = e
+    return dates, end
+dates, end = toy([5] * 30)
+fit, val = RC.date_split(dates, end, 0.70)
+d = pd.Series(dates); e = pd.Series(end)
+check(val.sum() == 45 and (d[val] > days[20]).all() and (d[~val] <= days[20]).all(), "validation = every row after the day where the cumulative share reaches 70% (days 22-30 of 30)")
+v0 = d[val].min()
+check(fit.sum() == 80 and d[fit].max() == days[15], "fit ends 5 trading days before the first validation day (embargo: days 17-21 in the gap)")
+check((e[fit] < v0).all(), "no fit label ends on or after the first validation day")
+check(not (fit & val).any() and (len(d) - fit.sum() - val.sum()) == 25, "fit and validation disjoint; the gap rows (5 days x 5) belong to neither")
+dates_g, end_g = toy([5] * 30, gaps={60: days[23].to_datetime64()})   # a row on day 13 whose label (session gap) ends on day 24
+fit_g, _ = RC.date_split(dates_g, end_g, 0.70)
+check(fit.sum() - fit_g.sum() == 1 and not fit_g[60], "a fit-dated row whose label runs past the first validation day is purged")
+dates2, end2 = toy([2, 10] + [1] * 28)
+fit2, val2 = RC.date_split(dates2, end2, 0.70)
+d2 = pd.Series(dates2)
+check(d2[fit2].max() < d2[val2].min() and not set(d2[fit2]) & set(d2[val2]), "a day is never split")
+shuf = np.random.default_rng(0).permutation(len(dates))
+fit3, val3 = RC.date_split(dates[shuf], end[shuf], 0.70)
+check((fit3 == fit[shuf]).all() and (val3 == val[shuf]).all(), "split depends on dates, not on row order")
+try:
+    RC.date_split(dates[:30], end[:30], 0.70); check(False, "short window raises")
+except ValueError:
+    check(True, "a window too short for the embargo raises instead of silently fitting")
 
 # ---- early stopping ------------------------------------------------------------------
 check(not RC.should_stop([0.70, 0.69]), "no stop while the sequence is shorter than patience+1")
@@ -52,6 +72,33 @@ check(not RC.should_stop([0.70, 0.69, 0.68]), "no stop while the last epoch is t
 check(not RC.should_stop([0.70, 0.68, 0.69]), "one epoch without improvement: keep going")
 check(RC.should_stop([0.70, 0.68, 0.69, 0.685]), "two epochs without improvement: stop")
 check(RC.should_stop([0.70, 0.68, 0.69, 0.70, 0.71]), "stays stopped afterwards")
+check(not RC.should_stop([0.70, 0.68, 0.69, 0.70, 0.71, 0.72], patience=5), "patience 5: four epochs without improvement keep going")
+check(RC.should_stop([0.70, 0.68, 0.69, 0.70, 0.71, 0.72, 0.73], patience=5), "patience 5: five epochs without improvement stop")
+
+# ---- E2b: refit mode and the epoch lookup -------------------------------------------
+import tempfile
+tim = pd.DataFrame({"year": [2020, 2020, 2021, 2021], "seed": [0, 1, 0, 1], "best_epoch": [1, 3, 2, 4]})
+with tempfile.TemporaryDirectory() as td:
+    tp = Path(td) / "t.csv"; tim.to_csv(tp, index=False)
+    ep = RC.refit_epochs_from(tp, [2020, 2021], [0, 1])
+    check(ep == {(2020, 0): 1, (2020, 1): 3, (2021, 0): 2, (2021, 1): 4}, "refit epochs read per (year, seed)")
+    try:
+        RC.refit_epochs_from(tp, [2020, 2021, 2022], [0, 1]); check(False, "missing fold raises")
+    except ValueError:
+        check(True, "a (year, seed) without a recorded best_epoch raises")
+    pd.concat([tim, tim.iloc[:1]]).to_csv(tp, index=False)
+    try:
+        RC.refit_epochs_from(tp, [2020], [0]); check(False, "duplicate raises")
+    except ValueError:
+        check(True, "duplicate (year, seed) rows raise")
+xr = torch.randint(0, 2, (16, 64, 60), dtype=torch.uint8) * 255
+yr = torch.randint(0, 2, (16,))
+seen = []
+net_r, info_r = RC.train_one(xr, yr, np.arange(16), np.empty(0, dtype=int), 0, torch.device("cpu"), log=seen.append, epochs=3)
+check(info_r["epochs_run"] == 3 and info_r["best_epoch"] == 3 and np.isnan(info_r["best_val_loss"]) and len(seen) == 3,
+      "refit trains exactly the requested epochs with no validation")
+net_a, _ = RC.train_one(xr, yr, np.arange(16), np.empty(0, dtype=int), 0, torch.device("cpu"), log=lambda m: None, epochs=3)
+check(all(torch.equal(a, b) for a, b in zip(net_r.state_dict().values(), net_a.state_dict().values())), "refit is deterministic per seed")
 
 # ---- predict / mean_loss on a tiny CPU batch ------------------------------------------
 x_u8 = torch.randint(0, 2, (20, 64, 60), dtype=torch.uint8) * 255
