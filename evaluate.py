@@ -2,9 +2,14 @@
 E2 evaluation: per-day ranking AUC of the CNN, LightGBM and momentum on
 identical stock-days, with Newey-West intervals (NOTEBOOK.md, 2026-11-01).
 
-    python evaluate.py                       # reports/cnn_oos_5d.csv vs the baselines
-    python evaluate.py --cnn reports/cnn_oos_5d_novol.csv --tag _novol   # E3 ablation
-    python evaluate.py --folds 2020          # restrict to the folds present (step 2)
+    python evaluate.py                       # the record: reports/cnn_oos_5d_purged.csv vs the baselines, tag _purged
+    python evaluate.py --cnn reports/cnn_oos_5d_purged_novol.csv --tag _purged_novol --extra cnn_vol=reports/cnn_oos_5d_purged.csv
+    python evaluate.py --cnn reports/cnn_oos_5d.csv --tag "" --folds 2020   # the superseded E2 files, one fold
+
+Since 2026-11-07 (second review) the defaults point at the purged-split run,
+which is the project's record, and the two baseline caches are checked
+against BASELINES (SHA-256 and row count recorded in NOTEBOOK.md) before
+use; a cache that differs is refused rather than trusted on existence.
 
 Statistics, as prespecified: for each approach the per-day AUC
 (train.day_auc) on every test day; the mean of that series with a
@@ -40,6 +45,24 @@ from train import day_auc
 LAG = 4
 LGBM_CACHE = config.REPORT_DIR / "lgbm_oos_5d.csv"
 MOM_CACHE = config.REPORT_DIR / "momentum_oos_5d.csv"
+# Baseline caches as recorded on 2026-11-07 (NOTEBOOK.md, incident log): SHA-256 and rows.
+BASELINES = {
+    LGBM_CACHE.name: ("a82d0468bdca69b58c6337bbf80fc0deb3ac69a079cb03ab1377c9f80bc2439c", 87_423),
+    MOM_CACHE.name: ("c82834d22862cdad9e431165127d59c17f65b98bc60746d65919caf3c359abc4", 87_423),
+}
+
+
+def check_baseline(path: Path) -> None:
+    """Refuse a baseline cache whose bytes or row count differ from the record."""
+    import hashlib  # noqa: PLC0415
+    want_hash, want_rows = BASELINES[path.name]
+    got = hashlib.sha256(path.read_bytes()).hexdigest()
+    if got != want_hash:
+        raise ValueError(f"{path.name}: SHA-256 {got[:16]} differs from the recorded {want_hash[:16]}; "
+                         f"the baseline cache is not the one in the record; refusing to evaluate")
+    rows = sum(1 for _ in open(path, "rb")) - 1
+    if rows != want_rows:
+        raise ValueError(f"{path.name}: {rows:,} rows, recorded {want_rows:,}; refusing to evaluate")
 
 
 # ---- copied verbatim from psx_ml/predict_daily.py (2026-10-12) --------------------------
@@ -83,6 +106,14 @@ def t_interval(series: pd.Series, null: float, lag: int = 0) -> dict:
 # ---- end of copied block ----------------------------------------------------------------
 
 
+def check_unique(df: pd.DataFrame, name: str) -> pd.DataFrame:
+    """One row per (date, symbol) or stop (2026-11-07, review finding 4)."""
+    dup = int(df.duplicated(["date", "symbol"]).sum())
+    if dup:
+        raise ValueError(f"{name}: {dup:,} duplicate (date, symbol) rows; refusing to evaluate")
+    return df
+
+
 def labelled_features() -> pd.DataFrame:
     f = pd.read_parquet(config.DATA_DIR / "features.parquet")
     return f[f["y_dir_5d"].notna()].reset_index(drop=True)
@@ -90,6 +121,7 @@ def labelled_features() -> pd.DataFrame:
 
 def lgbm_probs(feat: pd.DataFrame, refresh: bool = False) -> pd.DataFrame:
     if LGBM_CACHE.exists() and not refresh:
+        check_baseline(LGBM_CACHE)
         return pd.read_csv(LGBM_CACHE, parse_dates=["date"])
     from backtest import oos_probabilities  # noqa: PLC0415
     print("fitting LightGBM baseline walk-forward (cached afterwards)...")
@@ -100,6 +132,7 @@ def lgbm_probs(feat: pd.DataFrame, refresh: bool = False) -> pd.DataFrame:
 
 def momentum_probs(feat: pd.DataFrame, refresh: bool = False) -> pd.DataFrame:
     if MOM_CACHE.exists() and not refresh:
+        check_baseline(MOM_CACHE)
         return pd.read_csv(MOM_CACHE, parse_dates=["date"])
     from robustness import momentum_probs as _mom  # noqa: PLC0415
     p = _mom(feat).rename(columns={"prob_up": "prob_mom"})[["date", "symbol", "prob_mom"]]
@@ -161,27 +194,37 @@ def figure(res: pd.DataFrame, path: Path) -> None:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--cnn", default=str(config.REPORT_DIR / "cnn_oos_5d.csv"))
-    ap.add_argument("--tag", default="")
+    ap.add_argument("--cnn", default=str(config.REPORT_DIR / "cnn_oos_5d_purged.csv"),
+                    help="CNN probability file; default is the purged-split record")
+    ap.add_argument("--tag", default="_purged", help="suffix for the output tables and figure; default _purged")
     ap.add_argument("--folds", type=int, nargs="*", default=None, help="restrict to these test years")
     ap.add_argument("--refresh-baselines", action="store_true")
+    ap.add_argument("--extra", nargs="*", default=[], metavar="NAME=PATH",
+                    help="further probability file(s) (date, symbol, prob_cnn) joined as approach NAME; the ablation uses cnn_vol=reports/cnn_oos_5d_purged.csv")
     args = ap.parse_args(argv)
+    extra = dict(e.split("=", 1) for e in args.extra)
 
     feat = labelled_features()
-    cnn = pd.read_csv(args.cnn, parse_dates=["date"])
-    lg = lgbm_probs(feat, args.refresh_baselines)
-    mo = momentum_probs(feat, args.refresh_baselines)
+    cnn = check_unique(pd.read_csv(args.cnn, parse_dates=["date"]), args.cnn)
+    lg = check_unique(lgbm_probs(feat, args.refresh_baselines), "lgbm cache")
+    mo = check_unique(momentum_probs(feat, args.refresh_baselines), "momentum cache")
     df = (feat[["date", "symbol", "y_dir_5d"]].rename(columns={"y_dir_5d": "y"})
           .merge(cnn[["date", "symbol", "prob_cnn"]], on=["date", "symbol"], how="inner")
           .merge(lg, on=["date", "symbol"], how="inner").merge(mo, on=["date", "symbol"], how="inner"))
+    for name, path in extra.items():
+        ex = check_unique(pd.read_csv(path, parse_dates=["date"]), path)[["date", "symbol", "prob_cnn"]].rename(columns={"prob_cnn": f"prob_{name}"})
+        df = df.merge(ex, on=["date", "symbol"], how="inner")
+    if len(df) != len(cnn):
+        raise ValueError(f"coverage: {len(df):,} rows carry every score but the CNN file has {len(cnn):,}; "
+                         f"a baseline, label or extra file does not cover every CNN stock-day; refusing to evaluate")
     df["y"] = df["y"].astype(int)
     if args.folds:
         df = df[df["date"].dt.year.isin(args.folds)]
     df = df.sort_values(["date", "symbol"]).reset_index(drop=True)
-    print(f"rows with all three scores: {len(df):,} (cnn file {len(cnn):,}, lgbm {len(lg):,}, momentum {len(mo):,}); "
+    print(f"rows with all {3 + len(extra)} scores: {len(df):,} (cnn file {len(cnn):,}, lgbm {len(lg):,}, momentum {len(mo):,}); "
           f"test days {df['date'].nunique():,}; years {sorted(df['date'].dt.year.unique())}")
 
-    approaches = {"cnn": "prob_cnn", "lgbm": "prob_lgbm", "momentum": "prob_mom"}
+    approaches = {"cnn": "prob_cnn", "lgbm": "prob_lgbm", "momentum": "prob_mom", **{n: f"prob_{n}" for n in extra}}
     res, pr = summarise(df, approaches, args.tag, config.REPORT_DIR)
     pd.set_option("display.width", 160); pd.set_option("display.float_format", lambda v: f"{v:.4f}")
     print("\nper-day AUC with NW lag-4 95% interval (null 0.5):")
