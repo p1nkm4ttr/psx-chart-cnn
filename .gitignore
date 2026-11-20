@@ -51,3 +51,6 @@ reports/source_archive/
 # No documentation in the repo
 *.md
 docs/
+
+# E4 holdings log (pit_cnn.py), regenerable like the two above
+reports/cnn_pit_holdings.csv
