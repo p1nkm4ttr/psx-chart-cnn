@@ -200,7 +200,7 @@ def main(argv=None) -> int:
     ap.add_argument("--folds", type=int, nargs="*", default=None, help="restrict to these test years")
     ap.add_argument("--refresh-baselines", action="store_true")
     ap.add_argument("--extra", nargs="*", default=[], metavar="NAME=PATH",
-                    help="further probability file(s) (date, symbol, prob_cnn) joined as approach NAME; the ablation uses cnn_vol=reports/cnn_oos_5d_purged.csv")
+                    help="further file(s) (date, symbol, and prob_cnn or score) joined as approach NAME; the ablation uses cnn_vol=reports/cnn_oos_5d_purged.csv")
     args = ap.parse_args(argv)
     extra = dict(e.split("=", 1) for e in args.extra)
 
@@ -212,7 +212,9 @@ def main(argv=None) -> int:
           .merge(cnn[["date", "symbol", "prob_cnn"]], on=["date", "symbol"], how="inner")
           .merge(lg, on=["date", "symbol"], how="inner").merge(mo, on=["date", "symbol"], how="inner"))
     for name, path in extra.items():
-        ex = check_unique(pd.read_csv(path, parse_dates=["date"]), path)[["date", "symbol", "prob_cnn"]].rename(columns={"prob_cnn": f"prob_{name}"})
+        ex = check_unique(pd.read_csv(path, parse_dates=["date"]), path)
+        col = "prob_cnn" if "prob_cnn" in ex.columns else "score"     # a CNN run's file, or any model's score (E2c)
+        ex = ex[["date", "symbol", col]].rename(columns={col: f"prob_{name}"})
         df = df.merge(ex, on=["date", "symbol"], how="inner")
     if len(df) != len(cnn):
         raise ValueError(f"coverage: {len(df):,} rows carry every score but the CNN file has {len(cnn):,}; "
