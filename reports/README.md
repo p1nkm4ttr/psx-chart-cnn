@@ -66,6 +66,15 @@ well each ranks stocks by it.
 | `lgbm_oos_vol5d.csv` | the LightGBM regressor's forecasts | `evaluate_vol.py` |
 | `eval_vol_vol.csv`, `eval_vol_paired_vol.csv` | per-day rank correlation for the four approaches, and paired differences | `evaluate_vol.py` |
 
+## Price error against direction
+
+| File | Contents |
+|---|---|
+| `persistence_demo.csv` | three forecasts of tomorrow's price ("same as yesterday", AR(5), LightGBM as a price): MAPE, R-squared, RMSE relative to persistence, direction accuracy, per-day AUC |
+
+Written by `persistence_demo.py`. A demonstration of what price-level error
+cannot show; no published model is reproduced.
+
 ## The one-day rundown
 
 For the single test day chosen by rule (the day every model scored closest

@@ -63,6 +63,19 @@ ranks it about half as well as last month's volatility alone. Each image is
 scaled to its own price range, so the size of recent moves, which is most of
 what predicts the size of the next ones, is not in the picture.
 
+**Why we score ranking and not price error.** Three forecasts of tomorrow's
+closing price on the same 87,902 test stock-days:
+
+| Forecast | MAPE | R-squared | Direction right | Per-day AUC |
+|---|---|---|---|---|
+| Same price as yesterday, no model | 1.72% | 0.9968 | makes no call | none |
+| AR(5) on prices | 1.75% | 0.9968 | 50.4% | 0.506 |
+| LightGBM on 28 features, as a price | 1.73% | 0.9968 | 52.5% | 0.528 |
+
+By price error the three are indistinguishable, and the one with a real
+ranking edge is slightly worse than doing nothing. Price-level error
+measures the size of the daily move, not a model's skill.
+
 The expected result was written down before each experiment ran. The CNN came
 in below the expectation, and the result is reported as it came out.
 
@@ -79,8 +92,9 @@ in below the expectation, and the result is reported as it came out.
 | `pit_cnn.py` | the trading simulation for the CNN on the point-in-time universe |
 | `fin_benchmarks.py` | three classical financial forecasts as further baselines: historical mean, per-stock AR(1), short-term reversal |
 | `har_rv.py`, `run_cnn_vol.py`, `evaluate_vol.py` | the volatility extension: HAR-RV from scratch, the CNN with a regression head, and the rank-correlation evaluation |
+| `persistence_demo.py` | shows that price-level error (MAPE, R-squared) cannot tell a skilled forecast from "same price as yesterday" |
 | `demo.py` | the one-trading-day rundown: for one test day, what each of the six models looked at, how it ranked the stocks, why, and what happened next |
-| `test_render_images.py`, `test_cnn.py`, `test_fin_benchmarks.py`, `test_demo.py`, `test_vol.py`, `test_snapshot.py` | checks for the renderer (including a no-lookahead test), the network and training rules, the financial benchmarks, the demo's selection rules, the volatility extension, and the integrity of the frozen data |
+| `test_render_images.py`, `test_cnn.py`, `test_fin_benchmarks.py`, `test_demo.py`, `test_vol.py`, `test_persistence_demo.py`, `test_snapshot.py` | checks for the renderer (including a no-lookahead test), the network and training rules, the financial benchmarks, the demo's selection rules, the volatility extension, and the integrity of the frozen data |
 
 **Inherited data and evaluation harness**
 
@@ -136,6 +150,7 @@ python demo.py                          # one trading day explained, model by mo
 python har_rv.py                        # HAR-RV volatility forecasts, seconds
 python run_cnn_vol.py --tag vol         # the CNN volatility network, about 2 hours on a laptop GPU
 python evaluate_vol.py --tag _vol       # the volatility table
+python persistence_demo.py              # price error against direction, under a minute
 ```
 
 The evaluation step alone needs no GPU: it reads the saved predictions in
