@@ -43,7 +43,25 @@ flip. Intervals are 95%, Newey-West with lag 4.
 - CNN minus LightGBM, paired by day: -0.018 (interval -0.030 to -0.006). The CNN is distinguishably worse.
 - Removing the volume bars from the images: 0.501, a difference the test cannot detect.
 - Four single-change variants of the training recipe (learning rate 1e-4 and 1e-3, patience 5, refit on the full training window): 0.504 to 0.507, none distinguishable from the record.
+- A second network with batch normalisation and a strided, dilated first layer (the paper's architecture as we recall it, not yet checked against the paper): 0.508 (interval 0.501 to 0.515). Its own interval excludes 0.5, but it is not distinguishable from the simpler network (difference +0.005, interval -0.003 to +0.013), it is the fifth variant tried on the same test years, and it is still distinguishably below LightGBM. We report it as a lean, not a finding.
+- Three classical financial forecasts on the same stock-days: short-term reversal (last week's losers ranked highest, no fitting) scores 0.520 (interval 0.510 to 0.531), indistinguishable from LightGBM and distinguishably better than the CNN; a per-stock AR(1) model (0.502) and each stock's historical mean return (0.504) show no ranking skill.
 - Cost-aware trading simulation, April 2020 to October 2026, point-in-time index membership: the index grew 3.79x; the CNN's median over 25 runs was 1.84x, LightGBM 1.36x to 1.48x, momentum 2.05x. No run of any approach beat the index.
+
+**Volatility (extension).** The same images, with the network trained to
+predict how volatile each stock will be over the next five sessions. Score:
+per-day rank correlation between forecast and outcome, 1,674 test days.
+
+| Approach | Per-day rank correlation | 95% interval |
+|---|---|---|
+| LightGBM on 28 features | 0.453 | 0.438 to 0.469 |
+| HAR-RV (Corsi 2009), written from scratch | 0.419 | 0.403 to 0.435 |
+| Trailing 21-day volatility, no model | 0.398 | 0.381 to 0.415 |
+| Chart-image CNN | 0.232 | 0.217 to 0.246 |
+
+The network does find volatility in the pictures, in every test year, but
+ranks it about half as well as last month's volatility alone. Each image is
+scaled to its own price range, so the size of recent moves, which is most of
+what predicts the size of the next ones, is not in the picture.
 
 The expected result was written down before each experiment ran. The CNN came
 in below the expectation, and the result is reported as it came out.
@@ -55,11 +73,14 @@ in below the expectation, and the result is reported as it came out.
 | File | Purpose |
 |---|---|
 | `render_images.py` | draws each stock-day as a 64 x 60 chart image |
-| `cnn.py` | the network: three blocks of 5 x 3 convolution (64, 128, 256 filters), leaky ReLU and 2 x 1 max-pooling, then dropout and one linear layer; 861,570 parameters; no pretrained weights |
+| `cnn.py` | the network: three blocks of 5 x 3 convolution (64, 128, 256 filters), leaky ReLU and 2 x 1 max-pooling, then dropout and one linear layer; 861,570 parameters; no pretrained weights; also a second version with batch normalisation and a strided first layer (708,866 parameters) |
 | `run_cnn.py` | walk-forward training: time-ordered fit and validation split with an embargo, early stopping, five seeds per fold |
 | `evaluate.py` | per-day AUC with confidence intervals and paired differences for all approaches on identical stock-days |
 | `pit_cnn.py` | the trading simulation for the CNN on the point-in-time universe |
-| `test_render_images.py`, `test_cnn.py`, `test_snapshot.py` | checks for the renderer (including a no-lookahead test), the network and training rules, and the integrity of the frozen data |
+| `fin_benchmarks.py` | three classical financial forecasts as further baselines: historical mean, per-stock AR(1), short-term reversal |
+| `har_rv.py`, `run_cnn_vol.py`, `evaluate_vol.py` | the volatility extension: HAR-RV from scratch, the CNN with a regression head, and the rank-correlation evaluation |
+| `demo.py` | the one-trading-day rundown: for one test day, what each of the six models looked at, how it ranked the stocks, why, and what happened next |
+| `test_render_images.py`, `test_cnn.py`, `test_fin_benchmarks.py`, `test_demo.py`, `test_vol.py`, `test_snapshot.py` | checks for the renderer (including a no-lookahead test), the network and training rules, the financial benchmarks, the demo's selection rules, the volatility extension, and the integrity of the frozen data |
 
 **Inherited data and evaluation harness**
 
@@ -110,6 +131,11 @@ python test_render_images.py            # 15 checks, including the no-lookahead 
 python run_cnn.py --tag purged          # 35 trainings, about 1.5 hours on a laptop GPU
 python evaluate.py --extra cnn_e2=reports/cnn_oos_5d.csv    # the results table
 python pit_cnn.py                       # the trading simulation, about 30 minutes
+python fin_benchmarks.py                # three classical financial forecasts, a few seconds
+python demo.py                          # one trading day explained, model by model; writes an HTML page
+python har_rv.py                        # HAR-RV volatility forecasts, seconds
+python run_cnn_vol.py --tag vol         # the CNN volatility network, about 2 hours on a laptop GPU
+python evaluate_vol.py --tag _vol       # the volatility table
 ```
 
 The evaluation step alone needs no GPU: it reads the saved predictions in

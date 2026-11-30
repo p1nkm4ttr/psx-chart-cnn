@@ -25,6 +25,7 @@ The first two are written by `run_cnn.py`, the last two by `evaluate.py`.
 | `lr1e4`, `lr1e3` | learning rate 1e-4 and 1e-3 | recipe variant |
 | `pat5` | early-stopping patience 5 | recipe variant |
 | `refit` | retrained on the whole training window for the chosen epoch count | recipe variant |
+| `paper` | the network with batch normalisation and a strided, dilated first layer (the paper's architecture as recalled, unverified) | architecture variant |
 | (no tag) | the first CNN run, before the validation split was purged | superseded, kept |
 | `novol` | the first volume ablation run | superseded, kept |
 | `step2_2020` | the first single-fold trial, evaluation tables only | superseded, kept |
@@ -37,6 +38,43 @@ The first two are written by `run_cnn.py`, the last two by `evaluate.py`.
 | `cnn_pit_summary.csv` | medians per group of runs, beside the baselines and the index |
 
 Written by `pit_cnn.py`.
+
+## Classical financial benchmarks
+
+Three textbook forecasts scored on the same test stock-days as the record.
+Written by `fin_benchmarks.py`.
+
+| File | Contents |
+|---|---|
+| `fin_oos_5d_histmean.csv` | historical mean: each stock's past average five-day return |
+| `fin_oos_5d_ar1.csv` | per-stock AR(1): forecast from the stock's own last five-day return |
+| `fin_oos_5d_reversal.csv` | short-term reversal: last week's losers ranked highest |
+| `fin_ar1_coefs.csv` | the fitted AR(1) coefficients per stock and fold |
+| `eval_direction_fin.csv`, `eval_paired_fin.csv` | per-day AUC for all six approaches, and the CNN minus each |
+| `eval_paired_fin_lgbm.csv` | LightGBM minus each of the three |
+| `fin_rank_corr.csv` | how alike the six rankings are (mean within-day rank correlation) |
+
+## The volatility extension
+
+Forecasts of each stock's volatility over the next five sessions, and how
+well each ranks stocks by it.
+
+| File | Contents | Written by |
+|---|---|---|
+| `cnn_oos_vol5d_vol.csv`, `cnn_vol_timings_vol.csv` | the CNN's forecasts per seed and averaged; one row per training | `run_cnn_vol.py` |
+| `har_oos_vol5d.csv`, `har_coefs.csv` | HAR-RV forecasts and its fitted coefficients per fold | `har_rv.py` |
+| `lgbm_oos_vol5d.csv` | the LightGBM regressor's forecasts | `evaluate_vol.py` |
+| `eval_vol_vol.csv`, `eval_vol_paired_vol.csv` | per-day rank correlation for the four approaches, and paired differences | `evaluate_vol.py` |
+
+## The one-day rundown
+
+For the single test day chosen by rule (the day every model scored closest
+to its own average). Written by `demo.py`. An illustration, not a result.
+
+| File | Contents |
+|---|---|
+| `demo_day_scores.csv` | every stock that day: what it did next, and its score and rank under each of the six models |
+| `demo_day_models.csv` | per model: its AUC that day, its average, its three favourites and three least liked |
 
 ## Baseline predictions
 
