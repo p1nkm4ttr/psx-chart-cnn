@@ -100,6 +100,34 @@ check(info_r["epochs_run"] == 3 and info_r["best_epoch"] == 3 and np.isnan(info_
 net_a, _ = RC.train_one(xr, yr, np.arange(16), np.empty(0, dtype=int), 0, torch.device("cpu"), log=lambda m: None, epochs=3)
 check(all(torch.equal(a, b) for a, b in zip(net_r.state_dict().values(), net_a.state_dict().values())), "refit is deterministic per seed")
 
+# ---- E2d: the paper architecture as recalled ---------------------------------------------
+pn = cnn.JKXPaperNet()
+check(cnn.count_parameters(pn) == cnn.PAPER_EXPECTED_PARAMS == 708_866, f"paper network: {cnn.count_parameters(pn):,} parameters == 708,866")
+xb = torch.rand(4, 1, 64, 60)
+with torch.no_grad():
+    shapes = []
+    hcur = xb
+    for layer in pn.features:
+        hcur = layer(hcur)
+        if isinstance(layer, torch.nn.MaxPool2d):
+            shapes.append(tuple(hcur.shape[1:]))
+check(shapes == [(64, 13, 60), (128, 6, 60), (256, 3, 60)], f"paper network block outputs {shapes}")
+check(tuple(pn(xb).shape) == (4, 2), "paper network gives two logits per image")
+check(sum(isinstance(m, torch.nn.BatchNorm2d) for m in pn.modules()) == 3 and not any(isinstance(m, torch.nn.BatchNorm2d) for m in cnn.JKXNet().modules()),
+      "three batch-normalisation layers in the paper network, none in the record's")
+c1 = pn.features[0]
+check(c1.stride == (3, 1) and c1.dilation == (2, 1) and c1.padding == (12, 1) and pn.features[4].stride == (1, 1),
+      "only the first convolution is strided and dilated")
+check(isinstance(cnn.make_net("simple"), cnn.JKXNet) and isinstance(cnn.make_net("paper"), cnn.JKXPaperNet), "make_net selects the architecture")
+xr2 = torch.randint(0, 2, (16, 64, 60), dtype=torch.uint8) * 255
+yr2 = torch.randint(0, 2, (16,))
+na, ia = RC.train_one(xr2, yr2, np.arange(16), np.empty(0, dtype=int), 0, torch.device("cpu"), log=lambda m: None, epochs=2, arch="paper")
+nb, _ = RC.train_one(xr2, yr2, np.arange(16), np.empty(0, dtype=int), 0, torch.device("cpu"), log=lambda m: None, epochs=2, arch="paper")
+check(isinstance(na, cnn.JKXPaperNet) and all(torch.equal(a, b) for a, b in zip(na.state_dict().values(), nb.state_dict().values())),
+      "train_one builds the paper network on request, deterministically per seed")
+pa = RC.predict(na, xr2, np.arange(16)); pb = RC.predict(na, xr2[:3], np.arange(3))
+check(np.allclose(pa[:3], pb), "prediction uses running statistics: an image's probability does not depend on its batch")
+
 # ---- predict / mean_loss on a tiny CPU batch ------------------------------------------
 x_u8 = torch.randint(0, 2, (20, 64, 60), dtype=torch.uint8) * 255
 y = torch.randint(0, 2, (20,))

@@ -52,7 +52,7 @@ import torch.nn.functional as F
 
 import config
 import render_images as R
-from cnn import EXPECTED_PARAMS, JKXNet, count_parameters
+from cnn import ARCHS, JKXNet, count_parameters, make_net
 from train import EMBARGO_DAYS, TEST_YEARS, walk_forward_splits
 
 OUT_DIR = config.REPORT_DIR / "cnn"
@@ -136,12 +136,13 @@ def mean_loss(net: JKXNet, x_u8: torch.Tensor, y: torch.Tensor, idx: np.ndarray)
 
 
 def train_one(x_u8, y, fit_idx, val_idx, seed: int, device, log=print,
-              lr: float = LR, patience: int = PATIENCE, epochs: int | None = None) -> tuple[JKXNet, dict]:
+              lr: float = LR, patience: int = PATIENCE, epochs: int | None = None,
+              arch: str = "simple") -> tuple[JKXNet, dict]:
     """One network. Default: early stopping on the validation loss. With
     `epochs` set (E2b arm D): exactly that many epochs on fit_idx, no
     validation, the final weights kept; best_val_loss is NaN."""
     set_seed(seed)
-    net = JKXNet().to(device)
+    net = make_net(arch).to(device)
     opt = torch.optim.Adam(net.parameters(), lr=lr)
     gen = torch.Generator(device="cpu").manual_seed(seed)
     fit_t = torch.as_tensor(fit_idx, device=device)
@@ -206,7 +207,8 @@ def refit_epochs_from(path, folds, seeds) -> dict[tuple[int, int], int]:
 
 def run_fold(year: int, tr_mask: np.ndarray, te_mask: np.ndarray, x_u8, y, index: pd.DataFrame,
              seeds, device, tag: str, images: str = "img20", lr: float = LR, patience: int = PATIENCE,
-             refit_epochs: dict[tuple[int, int], int] | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
+             refit_epochs: dict[tuple[int, int], int] | None = None,
+             arch: str = "simple") -> tuple[pd.DataFrame, pd.DataFrame]:
     tr_idx = np.flatnonzero(tr_mask)
     te_idx = np.flatnonzero(te_mask)
     refit = refit_epochs is not None
@@ -225,7 +227,7 @@ def run_fold(year: int, tr_mask: np.ndarray, te_mask: np.ndarray, x_u8, y, index
     probs, rows = {}, []
     for seed in seeds:
         net, info = train_one(x_u8, y, fit_idx, val_idx, seed, device, lr=lr, patience=patience,
-                              epochs=refit_epochs[(year, seed)] if refit else None)
+                              epochs=refit_epochs[(year, seed)] if refit else None, arch=arch)
         probs[f"prob_s{seed}"] = predict(net, x_u8, te_idx)
         MODEL_DIR.mkdir(parents=True, exist_ok=True)
         torch.save(net.state_dict(), MODEL_DIR / f"y{year}_s{seed}{tag}.pt")
@@ -233,7 +235,7 @@ def run_fold(year: int, tr_mask: np.ndarray, te_mask: np.ndarray, x_u8, y, index
                      "test_rows": len(te_idx), **info, "device": str(device),
                      "images": images, "lr": lr, "batch": BATCH, "patience": 0 if refit else patience,
                      "max_epochs": MAX_EPOCHS, "fit_share": 1.0 if refit else FIT_SHARE,
-                     "split": REFIT_SPLIT if refit else SPLIT_RULE})
+                     "split": REFIT_SPLIT if refit else SPLIT_RULE, "arch": arch})
         print(f"   seed {seed}: {info['epochs_run']} epochs, best {info['best_epoch']} "
               f"(val {info['best_val_loss']:.5f}), {info['seconds']:.0f}s", flush=True)
     oos = pd.DataFrame({"date": index["date"].to_numpy()[te_idx], "symbol": index["symbol"].to_numpy()[te_idx]})
@@ -261,6 +263,10 @@ def merge(tag: str) -> None:
         raise ValueError(f"fold files for tag '{tag}' carry different stamps: {stamps}; not merged")
     if len(set(seeds.values())) != 1:
         raise ValueError(f"fold files for tag '{tag}' carry different seed sets: {seeds}; not merged")
+    # architecture (E2d, 2026-11-30): files written before the column existed are the simplified network
+    archs = {y: tuple(sorted(t["arch"].fillna("simple").unique())) if "arch" in t.columns else ("simple",) for y, t in tims.items()}
+    if len(set(archs.values())) != 1 or any(len(a) != 1 for a in archs.values()):
+        raise ValueError(f"fold files for tag '{tag}' carry different architectures: {archs}; not merged")
     oos = pd.concat([pd.read_csv(OUT_DIR / f"oos_y{y}{tag}.csv", parse_dates=["date"]) for y in years])
     if oos.duplicated(["date", "symbol"]).any():
         raise ValueError("duplicate (date, symbol) across fold files; not merged")
@@ -281,6 +287,8 @@ def main(argv=None) -> int:
     ap.add_argument("--patience", type=int, default=PATIENCE, help=f"early-stopping patience in epochs (record: {PATIENCE})")
     ap.add_argument("--refit-epochs", default=None, metavar="TIMINGS_CSV",
                     help="E2b arm D: train on the whole training window for that file's best_epoch per (year, seed)")
+    ap.add_argument("--arch", default="simple", choices=sorted(ARCHS),
+                    help="simple = the record's network; paper = batch normalisation and the strided first layer, as the paper is recalled (E2d)")
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     args = ap.parse_args(argv)
     if not args.tag.strip("_"):
@@ -295,11 +303,12 @@ def main(argv=None) -> int:
     refit = refit_epochs_from(args.refit_epochs, args.folds, args.seeds) if args.refit_epochs else None
     device = torch.device(args.device)
 
-    n_params = count_parameters(JKXNet())
-    if n_params != EXPECTED_PARAMS:
-        print(f"architecture mismatch: {n_params:,} parameters, expected {EXPECTED_PARAMS:,}"); return 1
+    net_cls, expected = ARCHS[args.arch]
+    n_params = count_parameters(net_cls())
+    if n_params != expected:
+        print(f"architecture mismatch: {n_params:,} parameters, expected {expected:,}"); return 1
     imgs, index = R.load_images(novol=args.images == "img20_novol")
-    print(f"run {tag}: {args.images}, {len(index):,} images, folds {args.folds}, seeds {args.seeds}, "
+    print(f"run {tag}: arch {args.arch}, {args.images}, {len(index):,} images, folds {args.folds}, seeds {args.seeds}, "
           f"lr {args.lr:g}, patience {args.patience}, "
           f"{'refit from ' + args.refit_epochs if refit else 'split ' + SPLIT_RULE}, "
           f"device {device} ({torch.cuda.get_device_name(0) if device.type == 'cuda' else 'cpu'}), "
@@ -314,7 +323,7 @@ def main(argv=None) -> int:
         if year not in args.folds:
             continue
         oos, tim = run_fold(year, tr.to_numpy(), te.to_numpy(), x_u8, y, index, args.seeds, device, tag, args.images,
-                            lr=args.lr, patience=args.patience, refit_epochs=refit)
+                            lr=args.lr, patience=args.patience, refit_epochs=refit, arch=args.arch)
         oos.to_csv(OUT_DIR / f"oos_y{year}{tag}.csv", index=False)
         tim.to_csv(OUT_DIR / f"timings_y{year}{tag}.csv", index=False)
         print(f"   fold {year} done: {tim['seconds'].sum():.0f}s over {len(tim)} seeds", flush=True)
