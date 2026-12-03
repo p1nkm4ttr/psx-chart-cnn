@@ -54,6 +54,17 @@ Written by `fin_benchmarks.py`.
 | `eval_paired_fin_lgbm.csv` | LightGBM minus each of the three |
 | `fin_rank_corr.csv` | how alike the six rankings are (mean within-day rank correlation) |
 
+## Short-term reversal in the trading simulation
+
+The reversal rule sent through the same point-in-time simulation as the
+other approaches. Written by `pit_reversal.py`.
+
+| File | Contents |
+|---|---|
+| `rev_pit_phases.csv` | one row per run: with costs, with zero costs, and the momentum rerun used as a check; growth multiple, Sharpe ratio, drawdown, traded value, costs, turnover |
+| `rev_pit_summary.csv` | medians per group of runs, beside the CNN, the baselines and the index |
+| `rev_pit_audit.csv` | per run: positions opened, how many followed a suspect price drop, and held names that sat through one |
+
 ## The volatility extension
 
 Forecasts of each stock's volatility over the next five sessions, and how
