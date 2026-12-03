@@ -45,6 +45,7 @@ flip. Intervals are 95%, Newey-West with lag 4.
 - Four single-change variants of the training recipe (learning rate 1e-4 and 1e-3, patience 5, refit on the full training window): 0.504 to 0.507, none distinguishable from the record.
 - A second network with batch normalisation and a strided, dilated first layer (the paper's architecture as we recall it, not yet checked against the paper): 0.508 (interval 0.501 to 0.515). Its own interval excludes 0.5, but it is not distinguishable from the simpler network (difference +0.005, interval -0.003 to +0.013), it is the fifth variant tried on the same test years, and it is still distinguishably below LightGBM. We report it as a lean, not a finding.
 - Three classical financial forecasts on the same stock-days: short-term reversal (last week's losers ranked highest, no fitting) scores 0.520 (interval 0.510 to 0.531), indistinguishable from LightGBM and distinguishably better than the CNN; a per-stock AR(1) model (0.502) and each stock's historical mean return (0.504) show no ranking skill.
+- Averaging the rankings of the CNN, LightGBM and reversal with equal weights and nothing fitted: 0.523 (interval 0.515 to 0.532), not distinguishable from LightGBM alone (+0.002, interval -0.005 to +0.008). LightGBM and reversal without the CNN: 0.526; the CNN's contribution to the average is -0.003 (interval -0.008 to +0.002). Combining does not rescue the image model, and it does not measurably improve on the best single model.
 - Cost-aware trading simulation, April 2020 to October 2026, point-in-time index membership: the index grew 3.79x; the CNN's median over 25 runs was 1.84x, LightGBM 1.36x to 1.48x, momentum 2.05x, short-term reversal 1.89x. No run of any approach beat the index.
 - Reversal is the one rule here with a clear ranking edge and no fitting, so it was put through the same simulation. Buying the three largest weekly losers replaces the whole portfolio about once a week; with trading costs removed its median would have been 3.13x, still under the index, and the result ranges from 0.60x to 2.01x on the choice of rebalance day alone. A ranking edge of this size does not survive a concentrated, cost-charged portfolio.
 
@@ -93,10 +94,11 @@ in below the expectation, and the result is reported as it came out.
 | `pit_cnn.py` | the trading simulation for the CNN on the point-in-time universe |
 | `fin_benchmarks.py` | three classical financial forecasts as further baselines: historical mean, per-stock AR(1), short-term reversal |
 | `pit_reversal.py` | the trading simulation for short-term reversal, with a zero-cost run and an audit of buys that follow a suspect price drop |
+| `combine.py` | equal-weight rank averages of the CNN, LightGBM and reversal, scored against their inputs |
 | `har_rv.py`, `run_cnn_vol.py`, `evaluate_vol.py` | the volatility extension: HAR-RV from scratch, the CNN with a regression head, and the rank-correlation evaluation |
 | `persistence_demo.py` | shows that price-level error (MAPE, R-squared) cannot tell a skilled forecast from "same price as yesterday" |
 | `demo.py` | the one-trading-day rundown: for one test day, what each of the six models looked at, how it ranked the stocks, why, and what happened next |
-| `test_render_images.py`, `test_cnn.py`, `test_fin_benchmarks.py`, `test_pit_reversal.py`, `test_demo.py`, `test_vol.py`, `test_persistence_demo.py`, `test_snapshot.py` | checks for the renderer (including a no-lookahead test), the network and training rules, the financial benchmarks, the reversal simulation's signal and audit, the demo's selection rules, the volatility extension, and the integrity of the frozen data |
+| `test_render_images.py`, `test_cnn.py`, `test_fin_benchmarks.py`, `test_pit_reversal.py`, `test_combine.py`, `test_demo.py`, `test_vol.py`, `test_persistence_demo.py`, `test_snapshot.py` | checks for the renderer (including a no-lookahead test), the network and training rules, the financial benchmarks, the reversal simulation's signal and audit, the rank average, the demo's selection rules, the volatility extension, and the integrity of the frozen data |
 
 **Inherited data and evaluation harness**
 
@@ -149,6 +151,7 @@ python evaluate.py --extra cnn_e2=reports/cnn_oos_5d.csv    # the results table
 python pit_cnn.py                       # the trading simulation, about 30 minutes
 python fin_benchmarks.py                # three classical financial forecasts, a few seconds
 python pit_reversal.py                  # reversal through the trading simulation, about 3 minutes
+python combine.py                       # rank averages of the CNN, LightGBM and reversal, seconds
 python demo.py                          # one trading day explained, model by model; writes an HTML page
 python har_rv.py                        # HAR-RV volatility forecasts, seconds
 python run_cnn_vol.py --tag vol         # the CNN volatility network, about 2 hours on a laptop GPU

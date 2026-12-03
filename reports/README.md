@@ -65,6 +65,17 @@ other approaches. Written by `pit_reversal.py`.
 | `rev_pit_summary.csv` | medians per group of runs, beside the CNN, the baselines and the index |
 | `rev_pit_audit.csv` | per run: positions opened, how many followed a suspect price drop, and held names that sat through one |
 
+## Combining the CNN, LightGBM and reversal
+
+Equal-weight averages of within-day ranks, nothing fitted. Written by
+`combine.py`.
+
+| File | Contents |
+|---|---|
+| `combo_oos_5d.csv` | the combined scores per stock-day: all three, LightGBM + reversal, and all three with the second network |
+| `eval_direction_combo.csv` | per-day AUC with interval for the inputs and the combinations, overall and by year |
+| `eval_paired_combo.csv` | paired differences: each combination against LightGBM, and with against without the CNN |
+
 ## The volatility extension
 
 Forecasts of each stock's volatility over the next five sessions, and how
